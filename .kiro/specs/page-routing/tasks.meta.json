@@ -1,0 +1,175 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create router.js with PAGE_100_DATA and PAGE_NOT_FOUND": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220361213
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220368567
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220403480
+      }
+    ],
+    "2. Add registry and lookupPage to router.js": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220361396
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220406849
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220429301
+      }
+    ],
+    "3. Implement InputStateMachine in router.js": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220361526
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220431706
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220449534
+      }
+    ],
+    "4. Write unit tests for InputStateMachine and lookupPage": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220361664
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220452114
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220488909
+      }
+    ],
+    "5. Restructure main.js — remove PAGE_DATA, import router.js": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220361781
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220493348
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220531462
+      }
+    ],
+    "6. Update tick() to respect headerOverride": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220361963
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220534056
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220555584
+      }
+    ],
+    "7. Add header-painting helper and searching state functions": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220362127
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220558498
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220584197
+      }
+    ],
+    "8. Add reveal animation": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220362225
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220586574
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220910394
+      }
+    ],
+    "9. Wire keyboard input": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220362323
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220913718
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220937580
+      }
+    ],
+    "10. Update initial load in main.js": [
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220362438
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796220940319
+      },
+      {
+        "executionId": "3235cf7d-51a0-4b52-885d-ad8f03be9088",
+        "chatSessionId": "sess_86eccdf2-8229-4682-9586-1a41b773f70a",
+        "timestamp": 1796221332914
+      }
+    ]
+  }
+}
