@@ -96,7 +96,7 @@ Add keyboard-driven page navigation to the existing teletext renderer. Users typ
 #### 4.1 Searching header
 
 > WHEN the third valid digit is confirmed and the page data has not yet resolved
-> THEN the header row shows "ΑΝΑΖΗΤΗΣΗ ΣΕΛΙΔΑΣ <n>..." where <n> is the three-digit page number and "..." cycles through one, two, and three dots, advancing one dot per second.
+> THEN the header row shows "SEARCHING P<n>..." where <n> is the three-digit page number and "..." cycles through one, two, and three dots, advancing one dot per second.
 
 #### 4.2 Searching header blocks clock tick
 

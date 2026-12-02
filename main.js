@@ -4,12 +4,21 @@
  */
 
 import { validateColour, expandRow, expandPage, buildHeader } from './renderer.js';
-import { InputStateMachine, lookupPage, PAGE_100_DATA } from './router.js';
+import {
+  InputStateMachine, QuestionMode, lookupPage, registry, buildAskPage,
+  formatPageNumber, PAGE_100_DATA, PAGE_NOT_FOUND,
+} from './router.js';
+import { fetchAgentPage } from './agent/client.js';
+
+// Page 300 "LIVE" is written by the server-side page agent.
+registry.set(300, () => fetchAgentPage(300));
 
 let currentPageData = PAGE_100_DATA;
 let headerOverride = null;
 let revealTimer = null;
 let searchInterval = null;
+// Race guard: every page request gets an id; only the latest may be revealed.
+let requestId = 0;
 
 function initGrid() {
   const grid = document.getElementById('grid');
@@ -61,10 +70,11 @@ function paintHeader(leftText) {
 }
 
 function searchingLabel(n, dots) {
-  return 'ΑΝΑΖΗΤΗΣΗ ΣΕΛΙΔΑΣ ' + n + '.'.repeat(dots);
+  return 'SEARCHING ' + formatPageNumber(n) + '.'.repeat(dots);
 }
 
 function startSearching(n) {
+  stopSearching(); // never leave an older interval running
   let dotCount = 1;
   headerOverride = searchingLabel(n, dotCount);
   paintHeader(headerOverride);
@@ -105,17 +115,75 @@ function reveal(pageData) {
   revealTimer = setTimeout(step, 40);
 }
 
+/** Paint a page immediately, without the row-by-row reveal. */
+function showNow(pageData) {
+  cancelReveal();
+  currentPageData = pageData;
+  const expanded = expandPage(pageData);
+  for (let i = 0; i < 23; i++) paint(expanded[i], i + 1);
+}
+
+/**
+ * Searching header -> load -> reveal, ignoring any result that is not from
+ * the most recent request.
+ */
+function request(n, load, onShown) {
+  const id = ++requestId;
+  cancelReveal();
+  startSearching(n);
+  Promise.resolve()
+    .then(load)
+    .catch(() => ({ ...PAGE_NOT_FOUND, pageNumber: formatPageNumber(n) }))
+    .then((pageData) => {
+      if (id !== requestId) return; // a newer request superseded this one
+      reveal(pageData);
+      onShown?.();
+    });
+}
+
+const ask = new QuestionMode();
+
+function navigate(n) {
+  ask.leavePage();
+  request(n, () => lookupPage(n), () => { if (n === 200) ask.enterPage(); });
+}
+
 const machine = new InputStateMachine(
   (partial) => {
     headerOverride = partial;
     paintHeader(partial);
   },
-  (n) => {
-    cancelReveal();
-    startSearching(n);
-    lookupPage(n).then(reveal);
-  }
+  navigate,
 );
+
+function handleKey(e) {
+  const action = ask.key(e.key);
+  switch (action.type) {
+    case 'new-question':
+      // Drop any half-typed page number and its header overlay.
+      machine.reset();
+      headerOverride = null;
+      paint(buildHeader(currentPageData.pageNumber, new Date()), 0);
+      // falls through
+    case 'edit':
+      e.preventDefault();
+      showNow(buildAskPage(ask.question, true));
+      break;
+    case 'exit':
+      e.preventDefault();
+      showNow(buildAskPage('', false));
+      break;
+    case 'submit':
+      e.preventDefault();
+      request(200, () => fetchAgentPage(200, action.question), () => ask.answerShown());
+      break;
+    case 'digit':
+      machine.feed(e.key);
+      break;
+    default:
+      if (ask.typing && e.key === ' ') e.preventDefault(); // no page scroll
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initGrid();
@@ -128,7 +196,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Start clock
   setInterval(tick, 1000);
   // Wire keyboard
-  document.addEventListener('keydown', e => {
-    if (e.key >= '0' && e.key <= '9') machine.feed(e.key);
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts alone
+    handleKey(e);
   });
 });

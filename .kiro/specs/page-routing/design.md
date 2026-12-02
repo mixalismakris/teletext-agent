@@ -127,7 +127,7 @@ registry.set(100, async () => PAGE_100_DATA);
 export async function lookupPage(n) {
   const loader = registry.get(n);
   if (loader) return loader();
-  return { ...PAGE_NOT_FOUND, pageNumber: String(n) };
+  return { ...PAGE_NOT_FOUND, pageNumber: formatPageNumber(n) }; // 555 -> 'P555'
 }
 ```
 
@@ -181,7 +181,7 @@ The searching/typing code sets and clears `headerOverride`; the clock respects i
 keydown → digit? → machine.feed(d)
   → onDigit(partial)   → headerOverride = partial string, paint header immediately
   → onPageRequest(n)   → cancel any pending reveal
-                         headerOverride = searching label "ΑΝΑΖΗΤΗΣΗ ΣΕΛΙΔΑΣ <n>."
+                         headerOverride = searching label "SEARCHING P<n>."
                          start ellipsis interval (1 s, cycles 1→2→3 dots)
                          lookupPage(n).then(reveal)
 ```
@@ -209,7 +209,7 @@ function stopSearching() {
 }
 
 function searchingLabel(n, dots) {
-  const base = `ΑΝΑΖΗΤΗΣΗ ΣΕΛΙΔΑΣ ${n}`;
+  const base = `SEARCHING P${n}`;
   return base + '.'.repeat(dots);
 }
 ```

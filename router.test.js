@@ -12,7 +12,14 @@ import {
   lookupPage,
   PAGE_100_DATA,
   PAGE_NOT_FOUND,
+  QuestionMode,
+  buildAskPage,
+  questionInputText,
+  isQuestionChar,
+  formatPageNumber,
+  ASK_MAX_LENGTH,
 } from './router.js';
+import { checkPage } from './agent/sanitize.js';
 
 // ---------------------------------------------------------------------------
 // InputStateMachine — unit tests
@@ -131,9 +138,15 @@ describe('lookupPage', () => {
     assert.deepStrictEqual(result, PAGE_100_DATA);
   });
 
-  it('unregistered page resolves with correct pageNumber string', async () => {
+  it('unregistered page resolves with pageNumber in P100 format', async () => {
+    const result = await lookupPage(555);
+    assert.equal(result.pageNumber, 'P555');
+  });
+
+  it('page 200 resolves to the ASK ANYTHING intro page', async () => {
     const result = await lookupPage(200);
-    assert.equal(result.pageNumber, '200');
+    assert.equal(result.pageNumber, 'P200');
+    assert.deepStrictEqual(result, buildAskPage('', true));
   });
 
   it('unregistered page resolves with a rows array', async () => {
@@ -184,5 +197,146 @@ describe('InputStateMachine property: emitted page numbers are always in [100, 8
       }),
       { numRuns: 1000 }
     );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Pages fit the medium
+// ---------------------------------------------------------------------------
+
+describe('static pages fit the medium', () => {
+  it('formatPageNumber uses the P100 format', () => {
+    assert.equal(formatPageNumber(555), 'P555');
+    assert.equal(formatPageNumber(100), 'P100');
+  });
+
+  it('page 100 navigation footer offers 200 and 300 within 40 chars', () => {
+    const footer = PAGE_100_DATA.rows[20];
+    const text = footer.map((s) => s.text).join('');
+    assert.match(text, /200 ASK ANYTHING {2}300 LIVE/);
+    assert.ok([...text].length <= 40);
+    assert.deepStrictEqual(checkPage({ pageNumber: 'P100', rows: [footer] }), []);
+  });
+
+  it('ask page passes checkPage for any question', () => {
+    fc.assert(
+      fc.property(fc.string({ maxLength: ASK_MAX_LENGTH }), fc.boolean(), (raw, typing) => {
+        const m = new QuestionMode();
+        m.enterPage();
+        for (const ch of raw) m.key(ch);
+        assert.deepStrictEqual(checkPage(buildAskPage(m.question, typing)), []);
+      }),
+      { numRuns: 300 },
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// QuestionMode — page 200 question buffer
+// ---------------------------------------------------------------------------
+
+function typed(text) {
+  const m = new QuestionMode();
+  m.enterPage();
+  for (const ch of text) m.key(ch);
+  return m;
+}
+
+describe('QuestionMode', () => {
+  it('starts off; digits navigate', () => {
+    const m = new QuestionMode();
+    assert.equal(m.state, 'off');
+    assert.deepEqual(m.key('2'), { type: 'digit' });
+    assert.deepEqual(m.key('a'), { type: 'ignore' });
+    assert.deepEqual(m.key('Enter'), { type: 'ignore' });
+  });
+
+  it('typing: printable keys append uppercase, digits are part of the question', () => {
+    const m = typed('why 1984?');
+    assert.equal(m.state, 'typing');
+    assert.equal(m.question, 'WHY 1984?');
+  });
+
+  it('typing: ignores non-printable keys and markup characters', () => {
+    const m = typed('A');
+    for (const k of ['Shift', 'ArrowLeft', 'Tab', 'F5', '*', '#', '`', '<', '>', 'é', '🔥']) {
+      assert.deepEqual(m.key(k), { type: 'ignore' }, k);
+    }
+    assert.equal(m.question, 'A');
+    assert.equal(isQuestionChar('?'), true);
+  });
+
+  it('typing: Backspace deletes; on empty it is ignored', () => {
+    const m = typed('AB');
+    assert.deepEqual(m.key('Backspace'), { type: 'edit' });
+    assert.equal(m.question, 'A');
+    m.key('Backspace');
+    assert.deepEqual(m.key('Backspace'), { type: 'ignore' });
+    assert.equal(m.question, '');
+  });
+
+  it('typing: question is capped at 200 characters', () => {
+    const m = typed('X'.repeat(250));
+    assert.equal(m.question.length, ASK_MAX_LENGTH);
+  });
+
+  it('typing: Enter submits the trimmed question; empty question is ignored', () => {
+    assert.deepEqual(typed('   ').key('Enter'), { type: 'ignore' });
+    const m = typed('  hello  ');
+    assert.deepEqual(m.key('Enter'), { type: 'submit', question: 'HELLO' });
+    assert.equal(m.state, 'loading');
+  });
+
+  it('typing: Escape leaves question mode, then digits navigate', () => {
+    const m = typed('abc');
+    assert.deepEqual(m.key('Escape'), { type: 'exit' });
+    assert.equal(m.state, 'idle');
+    assert.equal(m.question, '');
+    assert.deepEqual(m.key('3'), { type: 'digit' });
+  });
+
+  it('loading: digits navigate, Enter is ignored', () => {
+    const m = typed('q');
+    m.key('Enter');
+    assert.deepEqual(m.key('1'), { type: 'digit' });
+    assert.deepEqual(m.key('Enter'), { type: 'ignore' });
+  });
+
+  it('after the answer: digits navigate, Enter starts a new question', () => {
+    const m = typed('q');
+    m.key('Enter');
+    m.answerShown();
+    assert.equal(m.state, 'idle');
+    assert.deepEqual(m.key('5'), { type: 'digit' });
+    assert.deepEqual(m.key('Enter'), { type: 'new-question' });
+    assert.equal(m.state, 'typing');
+    assert.equal(m.question, '');
+  });
+
+  it('leavePage returns to off from any state', () => {
+    const m = typed('abc');
+    m.leavePage();
+    assert.equal(m.state, 'off');
+    assert.equal(m.question, '');
+  });
+
+  it('answerShown does nothing unless a question was loading', () => {
+    const m = typed('abc');
+    m.answerShown();
+    assert.equal(m.state, 'typing');
+  });
+});
+
+describe('questionInputText', () => {
+  it('empty question shows "? _"', () => {
+    assert.equal(questionInputText(''), '? _');
+  });
+
+  it('shows only the last 38 characters and never exceeds 40', () => {
+    const q = 'ABCDEFGHIJ'.repeat(5); // 50 chars
+    const text = questionInputText(q);
+    assert.equal(text, '? ' + q.slice(-38));
+    assert.equal(text.length, 40);
+    assert.equal(questionInputText('A'.repeat(37)), '? ' + 'A'.repeat(37) + '_');
   });
 });
