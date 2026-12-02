@@ -10,7 +10,8 @@
 import { sanitizePage, offAirPage } from './sanitize.js';
 
 const ENDPOINT = '/api/page';
-const CLIENT_TIMEOUT_MS = 20000;
+// Room for data fetches + a Gemini retry + the fallback model on the server.
+const CLIENT_TIMEOUT_MS = 30000;
 
 /**
  * @param {200|300} page
