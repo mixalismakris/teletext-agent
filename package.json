@@ -1,0 +1,24 @@
+{
+  "name": "teletext-agent",
+  "version": "1.0.0",
+  "description": "A teletext receiver where every page is written by an AI agent forced into 40x24 and 8 colours. Kiroween 2026.",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mixalismakris/teletext-agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mixalismakris/teletext-agent/issues"
+  },
+  "homepage": "https://github.com/mixalismakris/teletext-agent#readme",
+  "dependencies": {
+    "fast-check": "^4.11.0"
+  }
+}

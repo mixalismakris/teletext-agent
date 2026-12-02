@@ -1,0 +1,228 @@
+{
+  "pbtResults": {
+    "2.7 Write property test for `expandPage` — Properties 2 and 4": {
+      "status": "passed",
+      "lastRunTimestamp": 1796170360690
+    }
+  },
+  "executionHistory": {
+    "1. Create the four project files with CSS scaffold and empty grid container": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019198
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170025100
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170106019
+      }
+    ],
+    "2.1 Implement `validateColour(value, field, fallback)`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019311
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170111621
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170162134
+      }
+    ],
+    "2.3 Implement `expandRow(segments)`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019394
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170166888
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170199960
+      }
+    ],
+    "2.6 Implement `expandPage(pageData)`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019508
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170204861
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170256841
+      }
+    ],
+    "2.7 Write property test for `expandPage` — Properties 2 and 4": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019537
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170259758
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170403516
+      }
+    ],
+    "2.9 Implement `buildHeader(pageNumber, now)`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019562
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170262348
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170406069
+      }
+    ],
+    "3. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019645
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170411440
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170438371
+      }
+    ],
+    "4.1 Implement `initGrid()`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019738
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170444165
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170490945
+      }
+    ],
+    "4.2 Implement `paint(cells, rowIndex)`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019764
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170493205
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170511277
+      }
+    ],
+    "4.3 Implement `tick()` and `setInterval` wiring": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019835
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170514128
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170596656
+      }
+    ],
+    "4.4 Add `PAGE_DATA` stub to `main.js`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170019949
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170516908
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170599210
+      }
+    ],
+    "5. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170020115
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170601993
+      },
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170632383
+      }
+    ],
+    "2. Implement pure logic functions in `renderer.js`": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170406096
+      }
+    ],
+    "4. Implement DOM layer and clock loop": [
+      {
+        "executionId": "ba9d19eb-854b-4e5f-adb3-8ec16d8aa260",
+        "chatSessionId": "sess_e1fc4bea-c2c1-4dab-bf15-d40c82ffece4",
+        "timestamp": 1796170599266
+      }
+    ]
+  }
+}

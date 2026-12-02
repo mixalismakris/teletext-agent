@@ -10,7 +10,7 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
 
 ## Tasks
 
-- [ ] 1. Create the four project files with CSS scaffold and empty grid container
+- [x] 1. Create the four project files with CSS scaffold and empty grid container
   - Create `index.html` with HTML boilerplate: `<div id="grid">`, a
     `<link rel="stylesheet" href="style.css">` tag, and a
     `<script type="module" src="main.js">` tag. No inline JS, no inline CSS.
@@ -26,8 +26,8 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
     and contains a `PAGE_DATA` stub
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 7.1, 7.2, 7.3_
 
-- [ ] 2. Implement pure logic functions in `renderer.js`
-  - [ ] 2.1 Implement `validateColour(value, field, fallback)`
+- [x] 2. Implement pure logic functions in `renderer.js`
+  - [x] 2.1 Implement `validateColour(value, field, fallback)`
     - Define `VALID_COLOURS` Set with the 8 valid names
     - Return `value` if valid, else emit `console.warn` and return `fallback`
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
@@ -39,7 +39,7 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
       invalid inputs return the correct fallback, and `console.warn` is called
       with the invalid value and field name
 
-  - [ ] 2.3 Implement `expandRow(segments)`
+  - [x] 2.3 Implement `expandRow(segments)`
     - Iterate segments left-to-right, calling `validateColour` for each `fg`/`bg`
     - Push one cell per character until 40 cells are reached; break early on overflow
     - Pad to 40 with `{ ch:' ', fg:'white', bg:'black' }` when segments are short
@@ -57,14 +57,14 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
     - Generate segments with `fg`/`bg` omitted; assert every resulting cell
       has `fg='white'` and `bg='black'`
 
-  - [ ] 2.6 Implement `expandPage(pageData)`
+  - [x] 2.6 Implement `expandPage(pageData)`
     - Slice `pageData.rows` (or `[]`) to 24 entries
     - Map each row through `expandRow`
     - Pad with blank rows (`expandRow([])`) until length is 24
     - Return an array of exactly 24 rows
     - _Requirements: 2.4, 2.5_
 
-  - [ ] 2.7 Write property test for `expandPage` — Properties 2 and 4
+  - [x] 2.7 Write property test for `expandPage` — Properties 2 and 4
     - **Property 2: Page expansion produces exactly 24 rows**
     - **Property 4: Valid colour invariant**
     - **Validates: Requirements 2.4, 2.5, 3.4, 3.5, 6.2**
@@ -84,7 +84,7 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
     - This sub-task is superseded by task 2.7 which covers Properties 2 and 4
       together; skip if 2.7 is complete
 
-  - [ ] 2.9 Implement `buildHeader(pageNumber, now)`
+  - [x] 2.9 Implement `buildHeader(pageNumber, now)`
     - Compute clock string with `toLocaleTimeString('en-GB', { hour12:false })`
     - Truncate `pageNumber` so combined length ≤ 40
     - Pad the gap with spaces; pass result as a single segment to `expandRow`
@@ -108,29 +108,29 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
     - Generate page-number strings of length 1–32; assert the header row
       starts with those exact characters
 
-- [ ] 3. Checkpoint — Ensure all tests pass
+- [x] 3. Checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Implement DOM layer and clock loop
-  - [ ] 4.1 Implement `initGrid()`
+- [x] 4. Implement DOM layer and clock loop
+  - [x] 4.1 Implement `initGrid()`
     - On `DOMContentLoaded`, create 24 `<div class="row">` elements inside
       `#grid`, each containing 40 `<span>` cells with IDs `c{row}-{col}` and
       initial class `cell fg-white bg-black`
     - _Requirements: 4.1, 4.2_
 
-  - [ ] 4.2 Implement `paint(cells, rowIndex)`
+  - [x] 4.2 Implement `paint(cells, rowIndex)`
     - For each of the 40 cells, look up `#c{rowIndex}-{col}`, set
       `cell.className` and `cell.textContent` from the cell object
     - _Requirements: 4.1, 4.2, 6.1, 6.2_
 
-  - [ ] 4.3 Implement `tick()` and `setInterval` wiring
+  - [x] 4.3 Implement `tick()` and `setInterval` wiring
     - Guard against undefined `PAGE_DATA` (render blank page)
     - Call `paint(buildHeader(PAGE_DATA.pageNumber, new Date()), 0)`
     - Loop `i = 1..23`: call `paint(expanded[i-1], i)` from `expandPage` result
     - Register `setInterval(tick, 1000)` after first tick on `DOMContentLoaded`
     - _Requirements: 1.1, 1.2, 5.1, 5.4_
 
-  - [ ] 4.4 Add `PAGE_DATA` stub to `main.js`
+  - [x] 4.4 Add `PAGE_DATA` stub to `main.js`
     - Add a sample `PAGE_DATA` object with a few rows of mixed text and mosaic
       characters to `main.js` to demonstrate rendering in-browser
     - The `PAGE_DATA` object should include at least one mosaic character
@@ -167,7 +167,7 @@ four layers: CSS + HTML scaffold → pure JS logic → DOM wiring → testing.
     - After `initGrid()`, query all 960 cells and assert all report identical
       non-zero `offsetWidth` and `offsetHeight`
 
-- [ ] 5. Final checkpoint — Ensure all tests pass
+- [x] 5. Final checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
