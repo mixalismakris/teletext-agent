@@ -176,12 +176,19 @@ export function checkPage(page) {
       if (typeof seg.text !== 'string') { problems.push(`${at} text is not a string`); return; }
       if (!COLOUR_SET.has(seg.fg)) problems.push(`${at} fg ${JSON.stringify(seg.fg)} is not a teletext colour`);
       if (!COLOUR_SET.has(seg.bg)) problems.push(`${at} bg ${JSON.stringify(seg.bg)} is not a teletext colour`);
+      let badCount = 0;
+      const bad = new Set();
       for (const ch of seg.text) {
         width++;
-        if (!isAllowedChar(ch)) {
+        if (!isAllowedChar(ch)) { badCount++; bad.add(ch); }
+      }
+      if (badCount > 0) {
+        const shown = [...bad].slice(0, 8).map((ch) => {
           const cp = ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
-          problems.push(`${at} has forbidden character U+${cp}`);
-        }
+          return `U+${cp} ${JSON.stringify(ch)}`;
+        });
+        if (bad.size > 8) shown.push(`+${bad.size - 8} more`);
+        problems.push(`${at} has ${badCount} forbidden character${badCount > 1 ? 's' : ''}: ${shown.join(', ')}`);
       }
     });
     if (width > MAX_COLS) problems.push(`${where} is ${width} characters wide (max ${MAX_COLS})`);

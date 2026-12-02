@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "enabled": true,
+  "name": "page-linter",
+  "description": "On save of any pages/*.json, run the teletext page linter (shell command, no agent, no credits). Fails if a page breaks the 40x24 / 8-colour / uppercase medium rules.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["pages/*.json"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node scripts/lint-pages.js",
+    "timeout": 30
+  }
+}
