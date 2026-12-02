@@ -1,3 +1,16 @@
+/*
+ * Unscii 16 — Public Domain / CC-0
+ * Source: https://github.com/viznut/unscii
+ * The standard unscii-16 variant (not -full) is CC-0.
+ * Only the unscii-16-full variant is GPL; this file is NOT that variant.
+ */
+@font-face {
+  font-family: 'Unscii';
+  src: url('fonts/unscii-16.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
 #grid {
   display: inline-block;
   font-family: Unscii, 'Courier New', Courier, monospace;
