@@ -219,12 +219,16 @@ describe('static pages fit the medium', () => {
     assert.equal(formatPageNumber(100), 'P100');
   });
 
-  it('page 100 navigation footer offers 200 and 300 within 40 chars', () => {
-    const footer = PAGE_100_DATA.rows[20];
-    const text = footer.map((s) => s.text).join('');
-    assert.match(text, /200 ASK ANYTHING {2}300 LIVE/);
-    assert.ok([...text].length <= 40);
-    assert.deepStrictEqual(checkPage({ pageNumber: 'P100', rows: [footer] }), []);
+  it('page 100 is the real index: tagline, 200 and 300, no fake news', () => {
+    assert.deepStrictEqual(checkPage(PAGE_100_DATA), []);
+    const text = PAGE_100_DATA.rows.map((r) => r.map((s) => s.text).join('')).join('\n');
+    assert.match(text, /^ TELETEXT AGENT/);
+    assert.match(text, /EVERY PAGE IS WRITTEN BY AN AI AGENT/);
+    assert.match(text, / 200 {2}ASK ANYTHING/);
+    assert.match(text, / 300 {2}LIVE: ATHENS WEATHER \+ WORLD NEWS/);
+    assert.match(text, /TYPE A PAGE NUMBER/);
+    assert.match(text, /KIROWEEN 2026/);
+    assert.doesNotMatch(text, /\(C\) 2025|FTSE|ARSENAL/);
   });
 
   it('ask page passes checkPage for any question', () => {

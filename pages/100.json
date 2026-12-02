@@ -1,0 +1,28 @@
+{
+  "pageNumber": "P100",
+  "rows": [
+    [{"text":" TELETEXT AGENT                         ","fg":"black","bg":"cyan"}],
+    [],
+    [{"text":"    ","fg":"white","bg":"black"},{"text":"🬂","fg":"red","bg":"black"},{"text":" ","fg":"red","bg":"red"},{"text":"🬂","fg":"red","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":" ","fg":"yellow","bg":"yellow"},{"text":"🬰🬂","fg":"yellow","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":" ","fg":"green","bg":"green"},{"text":"   ","fg":"white","bg":"black"},{"text":" ","fg":"cyan","bg":"cyan"},{"text":"🬰🬂","fg":"cyan","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":"🬂","fg":"magenta","bg":"black"},{"text":" ","fg":"magenta","bg":"magenta"},{"text":"🬂","fg":"magenta","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":" ","fg":"white","bg":"white"},{"text":"🬰🬂 ","fg":"white","bg":"black"},{"text":"🬎🬭🬎","fg":"yellow","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":"🬂","fg":"red","bg":"black"},{"text":" ","fg":"red","bg":"red"},{"text":"🬂","fg":"red","bg":"black"},{"text":"     ","fg":"white","bg":"black"}],
+    [{"text":"     ","fg":"white","bg":"black"},{"text":"🬎","fg":"red","bg":"black"},{"text":"  ","fg":"white","bg":"black"},{"text":"🬎🬋🬋","fg":"yellow","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":"🬎🬋🬋","fg":"green","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":"🬎🬋🬋","fg":"cyan","bg":"black"},{"text":"  ","fg":"white","bg":"black"},{"text":"🬎","fg":"magenta","bg":"black"},{"text":"  🬎🬋🬋 ","fg":"white","bg":"black"},{"text":"🬎","fg":"yellow","bg":"black"},{"text":" ","fg":"white","bg":"black"},{"text":"🬎","fg":"yellow","bg":"black"},{"text":"  ","fg":"white","bg":"black"},{"text":"🬎","fg":"red","bg":"black"},{"text":"      ","fg":"white","bg":"black"}],
+    [],
+    [{"text":" EVERY PAGE IS WRITTEN BY AN AI AGENT","fg":"white","bg":"black"}],
+    [{"text":" FORCED INTO 40 COLS, 24 ROWS, 8 COLOURS","fg":"white","bg":"black"}],
+    [],
+    [{"text":" INDEX                                  ","fg":"black","bg":"yellow"}],
+    [],
+    [{"text":" 200  ","fg":"yellow","bg":"black"},{"text":"ASK ANYTHING","fg":"white","bg":"black"}],
+    [],
+    [{"text":" 300  ","fg":"yellow","bg":"black"},{"text":"LIVE: ATHENS WEATHER + WORLD NEWS","fg":"white","bg":"black"}],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [{"text":"🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭🬭","fg":"blue","bg":"black"}],
+    [{"text":" TYPE A PAGE NUMBER","fg":"cyan","bg":"black"}],
+    [],
+    [{"text":" KIROWEEN 2026","fg":"magenta","bg":"black"}]
+  ]
+}
