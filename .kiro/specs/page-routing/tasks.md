@@ -44,7 +44,7 @@ Ten tasks build the feature in dependency order: pure module first, tests second
 - [x] 2. Add registry and lookupPage to router.js
   - Create `registry` as a `Map<number, () => Promise<pageData>>`
   - Register page 100: `registry.set(100, async () => PAGE_100_DATA)`
-  - Implement `lookupPage(n)`: if n is in the registry call its loader; otherwise return `{ ...PAGE_NOT_FOUND, pageNumber: String(n) }`
+  - Implement `lookupPage(n)`: if n is in the registry call its loader; otherwise return `{ ...PAGE_NOT_FOUND, pageNumber: formatPageNumber(n) }` (555 -> `'P555'`, same format as `'P100'`)
   - Export `registry` and `lookupPage`
   - _Requires: requirements 2.1, 2.2, 2.3, 7.1_
 
@@ -80,8 +80,8 @@ Ten tasks build the feature in dependency order: pure module first, tests second
 
 - [x] 7. Add header-painting helper and searching state functions
   - Add `paintHeader(leftText)`: builds a 40-char string with `leftText` left-padded and the current clock right-aligned, then calls `paint(expandRow([{ text, fg: 'white', bg: 'blue' }]), 0)`
-  - Add `searchingLabel(n, dots)`: returns `'ΑΝΑΖΗΤΗΣΗ ΣΕΛΙΔΑΣ ' + n + '.'.repeat(dots)`
-  - Add `startSearching(n)`: sets `headerOverride` to the label with 1 dot, calls `paintHeader(headerOverride)`, starts a 1-second interval that cycles dots 1→2→3→1 and repaints the header
+  - Add `searchingLabel(n, dots)`: returns `'SEARCHING ' + formatPageNumber(n) + '.'.repeat(dots)` (e.g. `SEARCHING P300...`)
+  - Add `startSearching(n)`: first calls `stopSearching()` so no older interval keeps running, then sets `headerOverride` to the label with 1 dot, calls `paintHeader(headerOverride)`, starts a 1-second interval that cycles dots 1→2→3→1 and repaints the header
   - Add `stopSearching()`: clears the interval, sets `searchInterval = null`
   - _Requires: requirements 4.1, 4.2_
 
@@ -108,4 +108,4 @@ Ten tasks build the feature in dependency order: pure module first, tests second
 - Tasks 1–3 produce `router.js` incrementally. Each task can be verified in isolation by running `node --test router.test.js` after task 4 is complete.
 - Task 5 is the only task that makes `main.js` temporarily inconsistent; tasks 6–10 restore it to a working state. Run the browser manually after task 10 to confirm the full flow.
 - `renderer.js` and `index.html` are never touched; only `main.js` and the new `router.js` / `router.test.js` files change.
-- The Greek searching text ("ΑΝΑΖΗΤΗΣΗ ΣΕΛΙΔΑΣ") is specified exactly; do not transliterate or replace it with ASCII.
+- The searching text is specified exactly as "SEARCHING P<n>" plus cycling dots. It is ASCII only, per the teletext medium steering (no Greek or other non-ASCII text).
