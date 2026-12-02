@@ -49,6 +49,7 @@ function fitGrid() {
     gridW: grid.offsetWidth,
     gridH: grid.offsetHeight,
     baseFont: BASE_FONT_PX,
+    dpr: window.devicePixelRatio || 1,
   });
   grid.style.setProperty('--cell-font', size + 'px');
 }
@@ -207,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fitGrid();
   // Re-measure once Unscii has loaded (the fallback font has a different ch).
   document.fonts?.ready.then(fitGrid);
-  window.addEventListener('resize', fitGrid);
+  window.addEventListener('resize', fitGrid); // also fires on browser zoom (dpr change)
   currentPageData = PAGE_100_DATA;
   headerOverride = null;
   // Paint immediately — no reveal, no searching

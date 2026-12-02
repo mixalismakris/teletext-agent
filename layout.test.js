@@ -40,3 +40,17 @@ test('bad measurements fall back to the base size', () => {
   assert.equal(fitFontSize({ viewportW: 1000, viewportH: 800, gridW: 0, gridH: 384, baseFont: 16 }), 16);
   assert.equal(fitFontSize({ viewportW: NaN, viewportH: 800, ...at16 }), 16);
 });
+
+test('property: on any devicePixelRatio, cells are whole device pixels', () => {
+  fc.assert(fc.property(
+    fc.integer({ min: 200, max: 8000 }), fc.integer({ min: 200, max: 8000 }),
+    fc.constantFrom(1, 1.25, 1.5, 1.6666666269302368, 2, 2.5, 3),
+    (w, h, dpr) => {
+      const fs = fitFontSize({ viewportW: w, viewportH: h, ...at16, dpr });
+      const device = fs * dpr;
+      assert.ok(Math.abs(device - Math.round(device)) < 1e-6, `${fs}px @${dpr}`);
+      assert.equal(Math.round(device) % 2, 0, 'even -> half-width cells are whole too');
+      if (fs > MIN_FONT_PX + 2) assert.ok(20 * fs <= w && 24 * fs <= h);
+    },
+  ), { numRuns: 1000 });
+});
