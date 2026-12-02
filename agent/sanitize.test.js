@@ -65,6 +65,12 @@ test('sanitizePage: any agent output becomes a valid page', () => {
   );
 });
 
+test('sanitizePage: hostile pageNumber objects do not throw (regression)', () => {
+  const page = sanitizePage([], { toString: null });
+  assert.equal(page.pageNumber, 'P000');
+  assert.deepStrictEqual(checkPage(page), []);
+});
+
 test('sanitizePage: idempotent', () => {
   fc.assert(
     fc.property(junkOutput, (raw) => {

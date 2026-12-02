@@ -63,7 +63,19 @@ export function cleanText(value, isRowStart = false) {
   else if (typeof value === 'number' || typeof value === 'boolean') text = String(value);
   else return '';
 
-  text = stripMarkup(text.slice(0, MAX_RAW_TEXT), isRowStart).toUpperCase();
+  // Filtering can create new markup (e.g. "_<_" -> "__"), so repeat until
+  // stable. Each pass only removes or shortens, so this converges quickly.
+  text = text.slice(0, MAX_RAW_TEXT);
+  for (let i = 0; i < 100; i++) {
+    const next = cleanOnce(text, isRowStart);
+    if (next === text) break;
+    text = next;
+  }
+  return text;
+}
+
+function cleanOnce(input, isRowStart) {
+  const text = stripMarkup(input, isRowStart).toUpperCase();
   let out = '';
   for (const raw of text) {
     if (isAllowedChar(raw)) { out += raw; continue; }
@@ -110,7 +122,9 @@ function sanitizeRow(row) {
 
 /** Normalise 200, '200', 'P200' -> 'P200'. Anything else -> 'P000'. */
 export function normalisePageNumber(pageNumber) {
-  const m = /^P?(\d{3})$/i.exec(String(pageNumber ?? '').trim());
+  // Only strings and numbers: String() on arbitrary objects can throw.
+  if (typeof pageNumber !== 'string' && typeof pageNumber !== 'number') return 'P000';
+  const m = /^P?(\d{3})$/i.exec(String(pageNumber).trim());
   return m ? `P${m[1]}` : 'P000';
 }
 
