@@ -36,7 +36,7 @@ Ten tasks build the feature in dependency order: pure module first, tests second
 
 - [x] 1. Create router.js with PAGE_100_DATA and PAGE_NOT_FOUND
   - Move the `PAGE_DATA` constant from `main.js` into `router.js` as `PAGE_100_DATA`, keeping all rows and segment data identical
-  - Define `PAGE_NOT_FOUND` as a pageData object with `pageNumber: ''` and one row: `[{ text: 'PAGE NOT FOUND' + ' '.repeat(26), fg: 'white', bg: 'black' }]`
+  - Define `PAGE_NOT_FOUND` as a pageData object with `pageNumber: ''` and a full in-medium page: title bar, mosaic bars, the message "PAGE NOT FOUND" and "PRESS 100 FOR THE INDEX" (styled like the off-air page)
   - Export both constants
   - Confirm the module contains no references to `document`, `window`, or any browser global
   - _Requires: requirements 2.2, 2.4, 7.1_

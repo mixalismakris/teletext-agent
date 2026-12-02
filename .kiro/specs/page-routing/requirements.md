@@ -69,7 +69,7 @@ Add keyboard-driven page navigation to the existing teletext renderer. Users typ
 
 #### 2.4 PAGE_NOT_FOUND content
 
-> The PAGE_NOT_FOUND page data MUST contain exactly one content row (row index 0) displaying the text "PAGE NOT FOUND" in white on black, padded to 40 characters.
+> The PAGE_NOT_FOUND page data MUST be a full teletext page in the style of the off-air page: a title bar, the message "PAGE NOT FOUND", and the line "PRESS 100 FOR THE INDEX", every row at most 40 characters in the 8 colours.
 
 #### 2.5 Registry and lookup are pure
 

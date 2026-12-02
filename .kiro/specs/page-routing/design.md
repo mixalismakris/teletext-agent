@@ -137,7 +137,9 @@ export async function lookupPage(n) {
 export const PAGE_NOT_FOUND = {
   pageNumber: '',          // overwritten by lookupPage at call time
   rows: [
-    [{ text: 'PAGE NOT FOUND' + ' '.repeat(26), fg: 'white', bg: 'black' }]
+    // title bar ' PAGE NOT FOUND' (black on cyan), mosaic bars, the centred
+    // message 'PAGE NOT FOUND' (yellow on blue), 'THERE IS NO PAGE WITH
+    // THAT NUMBER', and 'PRESS 100 FOR THE INDEX' (green), like the off-air page
   ]
 };
 ```

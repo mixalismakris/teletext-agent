@@ -11,10 +11,46 @@
   font-style: normal;
 }
 
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Centre the screen in the viewport. */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+ * The whole screen scales with one variable: main.js sets --cell-font to an
+ * even pixel size (see layout.js), so every cell is a whole number of pixels.
+ */
 #grid {
+  --cell-font: 16px;
+  position: relative;
   display: inline-block;
   font-family: Unscii, 'Courier New', Courier, monospace;
+  font-size: var(--cell-font);
   line-height: 1;
+}
+
+/* CRT scanlines: a faint static overlay, never intercepts input. */
+#grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 2px,
+    rgba(0, 0, 0, 0.16) 3px
+  );
 }
 
 .row {

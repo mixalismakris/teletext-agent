@@ -9,6 +9,7 @@ import {
   formatPageNumber, PAGE_100_DATA, PAGE_NOT_FOUND,
 } from './router.js';
 import { fetchAgentPage } from './agent/client.js';
+import { fitFontSize } from './layout.js';
 
 // Page 300 "LIVE" is written by the server-side page agent.
 registry.set(300, () => fetchAgentPage(300));
@@ -34,6 +35,22 @@ function initGrid() {
     }
     grid.appendChild(rowEl);
   }
+}
+
+const BASE_FONT_PX = 16;
+
+/** Scale the grid to fit the viewport via the --cell-font variable. */
+function fitGrid() {
+  const grid = document.getElementById('grid');
+  grid.style.setProperty('--cell-font', BASE_FONT_PX + 'px');
+  const size = fitFontSize({
+    viewportW: window.innerWidth,
+    viewportH: window.innerHeight,
+    gridW: grid.offsetWidth,
+    gridH: grid.offsetHeight,
+    baseFont: BASE_FONT_PX,
+  });
+  grid.style.setProperty('--cell-font', size + 'px');
 }
 
 function paint(cells, rowIndex) {
@@ -187,6 +204,10 @@ function handleKey(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
   initGrid();
+  fitGrid();
+  // Re-measure once Unscii has loaded (the fallback font has a different ch).
+  document.fonts?.ready.then(fitGrid);
+  window.addEventListener('resize', fitGrid);
   currentPageData = PAGE_100_DATA;
   headerOverride = null;
   // Paint immediately — no reveal, no searching

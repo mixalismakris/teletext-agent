@@ -102,10 +102,24 @@ export const PAGE_100_DATA = {
   ]
 };
 
+const centre = (t) => (' '.repeat(Math.floor((40 - t.length) / 2)) + t).padEnd(40);
+const MOSAIC_BAR = '\u{1FB3B}'.repeat(40);
+
+/** In-medium "not found" page, styled like the off-air page. */
 export const PAGE_NOT_FOUND = {
   pageNumber: '',
   rows: [
-    [{ text: 'PAGE NOT FOUND' + ' '.repeat(26), fg: 'white', bg: 'black' }]
+    [{ text: ' PAGE NOT FOUND'.padEnd(40), fg: 'black', bg: 'cyan' }],
+    [],
+    [{ text: MOSAIC_BAR, fg: 'blue', bg: 'black' }],
+    [],
+    [{ text: centre('PAGE NOT FOUND'), fg: 'yellow', bg: 'blue' }],
+    [],
+    [{ text: centre('THERE IS NO PAGE WITH THAT NUMBER'), fg: 'white', bg: 'black' }],
+    [],
+    [{ text: MOSAIC_BAR, fg: 'blue', bg: 'black' }],
+    [],
+    [{ text: centre('PRESS 100 FOR THE INDEX'), fg: 'green', bg: 'black' }],
   ]
 };
 

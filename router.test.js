@@ -163,6 +163,15 @@ describe('lookupPage', () => {
     }
   });
 
+  it('PAGE NOT FOUND is a full in-medium page with a way back', async () => {
+    const result = await lookupPage(555);
+    assert.deepStrictEqual(checkPage(result), []);
+    const text = result.rows.flat().map((s) => s.text).join('\n');
+    assert.match(text, /PAGE NOT FOUND/);
+    assert.match(text, /PRESS 100 FOR THE INDEX/);
+    assert.ok(result.rows.length > 3, 'more than a single line');
+  });
+
   it('PAGE_NOT_FOUND fallback does not mutate the shared constant', async () => {
     await lookupPage(300);
     await lookupPage(400);
