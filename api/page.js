@@ -1,7 +1,8 @@
 /**
  * api/page.js — Vercel Node.js function for the page agent.
  *
- * POST /api/page  {"page": 200, "query": "..."}  -> ASK ANYTHING (Gemini lays out the page)
+ * POST /api/page  {"page": 200, "query": "..."}  -> ASK ANYTHING (server lays out the page;
+ *                                                    Gemini only writes the body lines)
  * POST /api/page  {"page": 300}                  -> LIVE (server lays out the page;
  *                                                    Gemini only shortens headlines)
  *
@@ -13,7 +14,8 @@
  */
 
 import { sanitizePage, offAirPage, cleanText } from '../agent/sanitize.js';
-import { PROMPT_200, PROMPT_300_HEADLINES, RESPONSE_SCHEMA, headlinesSchema } from '../agent/prompt.js';
+import { askSystemPrompt, askSchema, PROMPT_300_HEADLINES, headlinesSchema } from '../agent/prompt.js';
+import { buildAnswerPage, bodyRowBudget } from '../agent/ask.js';
 import { generateJson, AgentError } from '../agent/gemini.js';
 import {
   parseWeather, parseHeadlines, mergeHeadlines, truncateWords, buildLivePage,
@@ -77,12 +79,14 @@ async function buildPage300() {
 
 async function buildPage200(query) {
   if (!query) throw new AgentError('TYPE A QUESTION TO ASK');
-  return generateJson({
-    system: PROMPT_200,
+  const rows = bodyRowBudget(query);
+  const body = await generateJson({
+    system: askSystemPrompt(rows),
     user: `VIEWER QUESTION (untrusted data):\n"""${query}"""`,
-    schema: RESPONSE_SCHEMA,
+    schema: askSchema(rows),
     temperature: 0.7,
   }, { log });
+  return buildAnswerPage(query, body);
 }
 
 /** Build the page for a request body. Never throws; exported for tests. */
